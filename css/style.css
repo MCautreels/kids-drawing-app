@@ -322,3 +322,13 @@ h1 {
 .pop { animation: pop .25s; }
 
 [hidden] { display: none !important; }
+
+/* Snelknoppen naar categorieën */
+#catNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex: 1;
+  justify-content: center;
+}
+.sec { scroll-margin-top: 12px; }

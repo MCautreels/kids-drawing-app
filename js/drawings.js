@@ -287,7 +287,7 @@ window.Drawings = (() => {
     ${flower(120, 900, 0.9)}${flower(880, 900, 0.9)}
   `, `<clipPath id="sp"><path d="M250 600 Q260 330 500 320 Q740 330 750 600 Z"/></clipPath>`);
 
-  add('dino', 'Dino', `
+  add('dino', 'Langnek', `
     ${sun(140, 140, 60, false)}
     <path d="M0 850 H1000"/>
     <rect x="370" y="660" width="85" height="190" rx="35" ${W}/>
@@ -389,6 +389,191 @@ window.Drawings = (() => {
     <path ${W} d="M110 330 L170 300 L170 360 Z"/><path d="M170 330 L230 330"/>
     ${star(850, 170, 42, 18)}${star(140, 150, 30, 13)}
   `);
+
+  // ---------- Dino's ----------
+  const ground = (y = 885) => `<path ${W} d="M0 ${y} H1000 V1000 H0 Z"/>`;
+  const fern = (x, y, s = 1) => {
+    let o = '';
+    for (const a of [-60, -25, 10, 45]) {
+      o += `<path ${W} transform="rotate(${a} ${x} ${y})" d="M${x} ${y} Q${f(x - 25 * s)} ${f(y - 70 * s)} ${x} ${f(y - 130 * s)} Q${f(x + 25 * s)} ${f(y - 70 * s)} ${x} ${y} Z"/>`;
+    }
+    return o;
+  };
+  // Driehoekige stekel op punt c, wijzend in richting n (eenheidsvector)
+  const spike = (cx, cy, nx, ny, len = 70, half = 28) => {
+    const tx = -ny, ty = nx;
+    return `<polygon points="${f(cx + half * tx - 15 * nx)},${f(cy + half * ty - 15 * ny)} ${f(cx - half * tx - 15 * nx)},${f(cy - half * ty - 15 * ny)} ${f(cx + len * nx)},${f(cy + len * ny)}" ${W}/>`;
+  };
+
+  add('trex', 'T-rex', `
+    ${sun(130, 140, 55)}
+    ${cloud(380, 200, 0.9)}
+    ${ground()}
+    ${fern(90, 885, 1)}
+    <path ${W} d="M525 600 L535 845 L615 845 L635 600 Z"/>
+    <path ${W} d="M515 845 Q500 885 530 888 L640 888 Q660 880 640 845 Z"/>
+    <path ${W} d="M70 690 Q250 550 380 470 C450 420 560 380 610 330 L640 230 Q650 170 720 165 L880 175 Q930 185 925 245 L915 320 Q905 350 845 345 L745 340 Q690 360 680 430 Q675 530 620 610 Q530 705 400 700 Q240 700 70 690 Z"/>
+    <g clip-path="url(#tr)">
+      <path d="M690 420 Q640 560 560 640"/>
+      <circle cx="300" cy="610" r="22" ${W}/><circle cx="240" cy="640" r="15" ${W}/><circle cx="520" cy="440" r="24" ${W}/><circle cx="590" cy="400" r="16" ${W}/>
+    </g>
+    <path d="M925 282 L790 286 Q770 286 760 268"/>
+    <polygon points="880,284 900,283 890,304" ${W}/><polygon points="835,285 855,285 845,306" ${W}/>
+    <circle cx="800" cy="215" r="17" ${K}/><path d="M768 190 Q800 176 832 190"/>
+    <circle cx="905" cy="208" r="6" ${K}/>
+    <path ${W} d="M676 455 Q735 450 752 488 Q742 502 726 494 Q705 482 678 490 Z"/>
+    <path d="M750 490 L770 488 M745 496 L760 512"/>
+    <path ${W} d="M395 660 L378 848 L482 848 L492 660 Z"/>
+    <ellipse cx="440" cy="600" rx="120" ry="110" ${W}/>
+    <path ${W} d="M355 845 Q340 888 375 891 L505 891 Q525 883 505 845 Z"/>
+  `, `<clipPath id="tr"><path d="M70 690 Q250 550 380 470 C450 420 560 380 610 330 L640 230 Q650 170 720 165 L880 175 Q930 185 925 245 L915 320 Q905 350 845 345 L745 340 Q690 360 680 430 Q675 530 620 610 Q530 705 400 700 Q240 700 70 690 Z"/></clipPath>`);
+
+  add('triceratops', 'Triceratops', `
+    ${sun(860, 130, 55)}
+    ${ground(860)}
+    ${fern(80, 860, 0.9)}
+    <path ${W} d="M225 560 Q120 600 50 690 Q150 645 235 640 Z"/>
+    <rect x="270" y="640" width="80" height="210" rx="30" ${W}/>
+    <rect x="610" y="640" width="80" height="210" rx="30" ${W}/>
+    <ellipse cx="470" cy="580" rx="275" ry="170" ${W}/>
+    <g clip-path="url(#tc)">
+      <circle cx="330" cy="500" r="30" ${W}/><circle cx="430" cy="460" r="24" ${W}/><circle cx="380" cy="590" r="20" ${W}/><circle cx="540" cy="500" r="26" ${W}/>
+      <ellipse cx="470" cy="760" rx="230" ry="90" ${W}/>
+    </g>
+    <rect x="360" y="660" width="85" height="200" rx="32" ${W}/>
+    <rect x="530" y="660" width="85" height="200" rx="32" ${W}/>
+    <path ${W} d="${puffy(705, 420, 125, 160, 11)}"/>
+    <circle cx="650" cy="320" r="15" ${W}/><circle cx="715" cy="290" r="15" ${W}/><circle cx="780" cy="315" r="15" ${W}/><circle cx="615" cy="400" r="15" ${W}/>
+    <path ${W} d="M700 430 Q760 360 850 390 L940 470 Q950 500 920 520 L820 560 Q740 570 700 520 Z"/>
+    <path ${W} d="M728 418 Q760 360 835 300 Q800 370 788 402 Z"/>
+    <path ${W} d="M775 408 Q820 350 935 300 Q870 360 840 388 Z"/>
+    <path ${W} d="M885 452 Q920 420 955 385 Q945 430 928 470 Z"/>
+    <circle cx="815" cy="445" r="14" ${K}/>
+    <path d="M938 503 Q885 525 850 512"/>
+  `, `<clipPath id="tc"><ellipse cx="470" cy="580" rx="275" ry="170"/></clipPath>`);
+
+  const stegoPlates = [[275, 620, 0.6], [344, 553, 0.8], [455, 434, 1], [535, 404, 1.05], [620, 410, 0.95], [748, 480, 0.7]]
+    .map(([x, y, s]) => `<polygon points="${f(x - 40 * s)},${f(y + 30 * s)} ${f(x - 48 * s)},${f(y - 35 * s)} ${f(x)},${f(y - 120 * s)} ${f(x + 48 * s)},${f(y - 35 * s)} ${f(x + 40 * s)},${f(y + 30 * s)}" ${W}/>`).join('');
+  add('stegosaurus', 'Stegosaurus', `
+    ${cloud(120, 200, 1)}${cloud(700, 150, 0.8)}
+    ${ground(860)}
+    ${stegoPlates}
+    <polygon points="150,700 190,690 110,610" ${W}/>
+    <polygon points="205,686 240,676 200,595" ${W}/>
+    <rect x="340" y="640" width="80" height="210" rx="30" ${W}/>
+    <rect x="660" y="630" width="80" height="220" rx="30" ${W}/>
+    <path ${W} d="M120 700 Q300 640 380 500 Q500 360 650 420 Q760 470 820 560 Q860 600 900 590 Q940 600 930 640 Q900 680 840 670 Q760 700 650 720 Q450 760 120 700 Z"/>
+    <g clip-path="url(#sg)">
+      <path d="M200 720 Q450 640 800 690"/>
+      <circle cx="480" cy="520" r="26" ${W}/><circle cx="580" cy="480" r="20" ${W}/><circle cx="400" cy="590" r="22" ${W}/><circle cx="660" cy="560" r="24" ${W}/>
+    </g>
+    <rect x="430" y="660" width="85" height="200" rx="32" ${W}/>
+    <rect x="590" y="650" width="85" height="210" rx="32" ${W}/>
+    <circle cx="895" cy="615" r="9" ${K}/>
+    <path d="M900 652 Q920 657 930 642"/>
+    ${flower(80, 960, 0.8)}${flower(930, 960, 0.8)}
+  `, `<clipPath id="sg"><path d="M120 700 Q300 640 380 500 Q500 360 650 420 Q760 470 820 560 Q860 600 900 590 Q940 600 930 640 Q900 680 840 670 Q760 700 650 720 Q450 760 120 700 Z"/></clipPath>`);
+
+  const pteroWing = `<path ${W} d="M480 470 Q300 320 70 350 Q190 420 220 505 Q330 470 480 530 Z"/><path d="M470 475 Q320 400 160 395"/>`;
+  add('pterodactylus', 'Pterodactylus', `
+    ${sun(860, 140, 60)}
+    ${cloud(90, 230, 0.9)}${cloud(640, 260, 0.7)}
+    <path ${W} d="M0 900 L190 750 L340 860 L520 710 L700 880 L860 770 L1000 870 V1000 H0 Z"/>
+    ${pteroWing}<g transform="matrix(-1 0 0 1 1000 0)">${pteroWing}</g>
+    <path d="M475 625 L455 680 M455 680 L435 690 M455 680 L450 700 M525 625 L545 680 M545 680 L565 690 M545 680 L550 700"/>
+    <ellipse cx="500" cy="530" rx="62" ry="110" ${W}/>
+    <ellipse cx="500" cy="565" rx="35" ry="55" ${W}/>
+    <polygon points="485,345 390,270 505,320" ${W}/>
+    <polygon points="555,345 700,372 555,388" ${W}/>
+    <ellipse cx="515" cy="362" rx="58" ry="46" ${W}/>
+    <circle cx="530" cy="350" r="11" ${K}/>
+    <path d="M555 380 Q600 382 640 376"/>
+  `);
+
+  const ankyBumps = [[224, 527, -0.8, -0.6], [344, 435, -0.3, -0.95], [480, 410, 0, -1], [617, 435, 0.3, -0.95], [741, 527, 0.8, -0.6]]
+    .map(([x, y, nx, ny]) => spike(x, y, nx, ny, 60, 26)).join('');
+  let ankyShell = '';
+  for (const [y, off] of [[470, 0], [540, 45], [610, 0]]) {
+    for (let x = 200 + off; x < 800; x += 90) ankyShell += `<circle cx="${x}" cy="${y}" r="28" ${W}/>`;
+  }
+  add('ankylosaurus', 'Ankylosaurus', `
+    ${sun(140, 140, 55)}
+    ${ground(860)}
+    <path ${W} d="M200 620 Q120 600 85 560 L72 585 Q110 635 195 655 Z"/>
+    <path ${W} d="${puffy(60, 560, 50, 40, 6)}"/>
+    <ellipse cx="840" cy="600" rx="78" ry="58" ${W}/>
+    <circle cx="865" cy="585" r="10" ${K}/>
+    <path d="M880 625 Q900 630 912 615"/>
+    <rect x="240" y="620" width="80" height="235" rx="30" ${W}/>
+    <rect x="660" y="620" width="80" height="235" rx="30" ${W}/>
+    ${ankyBumps}
+    <path ${W} d="M180 640 Q220 420 480 410 Q740 420 790 640 Z"/>
+    <g clip-path="url(#ak)">${ankyShell}</g>
+    <rect x="165" y="615" width="640" height="52" rx="26" ${W}/>
+    <rect x="350" y="650" width="85" height="210" rx="32" ${W}/>
+    <rect x="550" y="650" width="85" height="210" rx="32" ${W}/>
+    ${fern(920, 860, 0.9)}
+  `, `<clipPath id="ak"><path d="M180 640 Q220 420 480 410 Q740 420 790 640 Z"/></clipPath>`);
+
+  add('dino-ei', 'Babydino', `
+    ${star(150, 160, 45, 20)}${star(850, 170, 50, 22)}${star(120, 520, 30, 13)}${star(880, 500, 34, 15)}
+    <ellipse cx="500" cy="870" rx="320" ry="70" ${W}/>
+    <path d="M220 860 L320 895 M300 845 L420 880 M600 885 L720 850 M680 895 L780 860"/>
+    <circle cx="500" cy="430" r="150" ${W}/>
+    <path ${W} d="M392 300 L422 335 L456 298 L500 338 L544 298 L578 335 L608 300 Q600 232 500 222 Q400 232 392 300 Z"/>
+    <circle cx="440" cy="270" r="14" ${W}/><circle cx="550" cy="262" r="10" ${W}/>
+    <circle cx="445" cy="420" r="38" ${W}/><circle cx="452" cy="428" r="18" ${K}/><circle cx="445" cy="420" r="6" fill="#fff" stroke="none"/>
+    <circle cx="555" cy="420" r="38" ${W}/><circle cx="548" cy="428" r="18" ${K}/><circle cx="541" cy="420" r="6" fill="#fff" stroke="none"/>
+    <circle cx="486" cy="478" r="6" ${K}/><circle cx="514" cy="478" r="6" ${K}/>
+    <path d="M445 510 Q500 555 555 510"/>
+    <ellipse cx="395" cy="495" rx="26" ry="16" ${W}/><ellipse cx="605" cy="495" rx="26" ry="16" ${W}/>
+    <path ${W} d="M300 600 L350 560 L400 610 L450 555 L500 605 L550 555 L600 610 L650 560 L700 600 Q720 800 500 880 Q280 800 300 600 Z"/>
+    <g clip-path="url(#eg)"><circle cx="390" cy="700" r="35" ${W}/><circle cx="600" cy="740" r="45" ${W}/><circle cx="500" cy="810" r="25" ${W}/><circle cx="640" cy="640" r="20" ${W}/></g>
+    <ellipse cx="335" cy="590" rx="45" ry="30" ${W}/><ellipse cx="665" cy="590" rx="45" ry="30" ${W}/>
+  `, `<clipPath id="eg"><path d="M300 600 L350 560 L400 610 L450 555 L500 605 L550 555 L600 610 L650 560 L700 600 Q720 800 500 880 Q280 800 300 600 Z"/></clipPath>`);
+
+  let palmLeaves = '';
+  for (const a of [-160, -120, -70, -20, 25]) {
+    palmLeaves += `<path ${W} transform="rotate(${a} 835 560)" d="M835 560 Q905 480 1000 535 Q910 565 835 560 Z"/>`;
+  }
+  add('vulkaan', 'Dinovulkaan', `
+    <path ${W} d="${puffy(470, 290, 55, 45, 7)}"/>
+    <path ${W} d="${puffy(540, 200, 70, 55, 8)}"/>
+    <path ${W} d="${puffy(470, 100, 55, 45, 7)}"/>
+    <path ${W} d="M90 860 L380 380 L620 380 L910 860 Z"/>
+    <g clip-path="url(#vk)">
+      <path ${W} d="M360 380 L380 470 Q400 520 425 470 L445 420 Q465 500 490 440 L505 480 Q525 540 548 470 L565 425 Q585 480 605 430 L640 380 Z"/>
+      <path d="M250 700 Q330 650 400 700 M600 640 Q680 600 740 650"/>
+    </g>
+    <ellipse cx="500" cy="380" rx="120" ry="24" ${W}/>
+    ${ground(860)}
+    <path ${W} d="M800 860 Q780 700 820 560 L850 560 Q815 700 840 860 Z"/>
+    <path d="M808 800 H840 M806 740 H836 M808 680 H836 M815 620 H840"/>
+    ${palmLeaves}
+    <circle cx="820" cy="585" r="16" ${W}/><circle cx="850" cy="590" r="16" ${W}/>
+    <ellipse cx="190" cy="925" rx="140" ry="40" ${W}/>
+    <ellipse cx="140" cy="890" rx="32" ry="42" ${W}/><ellipse cx="200" cy="880" rx="34" ry="46" ${W}/><ellipse cx="255" cy="893" rx="30" ry="40" ${W}/>
+    <path ${W} d="M380 935 Q420 900 470 920 Q520 890 560 935 Z"/>
+  `, `<clipPath id="vk"><path d="M90 860 L380 380 L620 380 L910 860 Z"/></clipPath>`);
+
+  // ---------- Categorieën ----------
+  const categories = [
+    { id: 'dino', icon: '🦕', title: "Dino's" },
+    { id: 'dieren', icon: '🐾', title: 'Dieren' },
+    { id: 'voertuigen', icon: '🚀', title: 'Voertuigen' },
+    { id: 'meer', icon: '🏰', title: 'Nog meer' },
+  ];
+  const CAT = {
+    kat: 'dieren', hond: 'dieren', vis: 'dieren', vlinder: 'dieren', uil: 'dieren', schildpad: 'dieren',
+    auto: 'voertuigen', raket: 'voertuigen', boot: 'voertuigen',
+    dino: 'dino', trex: 'dino', triceratops: 'dino', stegosaurus: 'dino', pterodactylus: 'dino',
+    ankylosaurus: 'dino', 'dino-ei': 'dino', vulkaan: 'dino',
+  };
+  lib.forEach((d) => (d.cat = CAT[d.id] || 'meer'));
+  // Dino's vooraan in hun groep: bekende soorten eerst
+  const dinoOrder = ['trex', 'triceratops', 'stegosaurus', 'dino', 'pterodactylus', 'ankylosaurus', 'dino-ei', 'vulkaan'];
+  const rank = (d) => (d.cat === 'dino' ? dinoOrder.indexOf(d.id) : -1);
+  lib.sort((a, b) => rank(a) - rank(b));
 
   // ---------- Generatoren ----------
   function mandala(seed) {
@@ -689,11 +874,177 @@ window.Drawings = (() => {
     return svg(s);
   }
 
+  // Willekeurige dino: lijf, nek en kop, staart, rugversiering, benen en patroon worden gecombineerd.
+  function dinoGen(seed) {
+    const r = rng(seed);
+    const pick = (a) => a[Math.floor(r() * a.length)];
+    const rr = (a, b) => a + r() * (b - a);
+    const q = (t, a, c, b) => (1 - t) ** 2 * a + 2 * (1 - t) * t * c + t * t * b;
+    const G = 855;
+    const rx = rr(190, 250), ry = rr(110, 150);
+    const legLen = rr(110, 190);
+    const cx = rr(440, 500);
+    const cy = G - legLen - ry;
+    const topY = (x) => cy - ry * Math.sqrt(Math.max(0, 1 - ((x - cx) / rx) ** 2));
+    const bodyD = `M${f(cx - rx)} ${f(cy)} a${f(rx)} ${f(ry)} 0 1 0 ${f(2 * rx)} 0 a${f(rx)} ${f(ry)} 0 1 0 ${f(-2 * rx)} 0 Z`;
+    const headType = pick(['long', 'short', 'short', 'beak']);
+    const biped = headType === 'short' && r() < 0.6;
+    const back = pick(['plates', 'spikes', 'spikes', 'sail', 'bumps', 'none']);
+    let defs = `<clipPath id="db"><path d="${bodyD}"/></clipPath>`;
+    let o = '';
+
+    // Achtergrond
+    o += ground(G + 20);
+    o += sun(120, 130, 48, r() < 0.6);
+    for (let i = 0; i < Math.floor(rr(0, 2.99)); i++) o += cloud(rr(300, 620), rr(110, 210), rr(0.6, 0.9));
+    if (r() < 0.6) o += fern(rr(50, 120), G + 20, rr(0.7, 1));
+    if (r() < 0.5) o += fern(rr(880, 950), G + 20, rr(0.7, 1));
+
+    // Staart
+    const T1 = [cx - rx * 0.75, cy - ry * 0.45], T2 = [cx - rx * 0.75, cy + ry * 0.4];
+    const tx = rr(30, 80), ty = Math.min(G - 40, Math.max(260, cy + rr(-160, 120)));
+    const uc = [(T1[0] + tx) / 2, (T1[1] + ty) / 2 - 30];
+    if (back === 'plates') {
+      for (const t of [0.12, 0.25]) {
+        const px = q(t, tx, uc[0], T1[0]), py = q(t, ty, uc[1], T1[1]);
+        o += spike(px, py, -0.45, -0.89, 65, 18);
+      }
+    }
+    o += `<path ${W} d="M${f(T1[0])} ${f(T1[1])} Q${f(uc[0])} ${f(uc[1])} ${f(tx)} ${f(ty)} Q${f((T2[0] + tx) / 2 + 30)} ${f((T2[1] + ty) / 2 + 30)} ${f(T2[0])} ${f(T2[1])} Z"/>`;
+    if (back === 'bumps' && r() < 0.6) o += `<path ${W} d="${puffy(tx + 5, ty, 42, 34, 6)}"/>`;
+
+    // Rugversiering
+    const xa = cx - rx * 0.65, xb = cx + rx * 0.55;
+    if (back === 'plates') {
+      const n = pick([5, 6, 7]);
+      for (let i = 0; i < n; i++) {
+        const x = xa + ((xb - xa) * i) / (n - 1);
+        const s = 0.55 + 0.45 * Math.sin((Math.PI * i) / (n - 1));
+        const y = topY(x) + 25 * s;
+        o += `<polygon points="${f(x - 38 * s)},${f(y + 20 * s)} ${f(x - 45 * s)},${f(y - 35 * s)} ${f(x)},${f(y - 110 * s)} ${f(x + 45 * s)},${f(y - 35 * s)} ${f(x + 38 * s)},${f(y + 20 * s)}" ${W}/>`;
+      }
+    } else if (back === 'spikes') {
+      const n = pick([7, 8, 9]);
+      for (let i = 0; i < n; i++) {
+        const x = xa + ((xb - xa) * i) / (n - 1);
+        const y = topY(x);
+        o += `<polygon points="${f(x - 22)},${f(y + 22)} ${f(x + 22)},${f(y + 22)} ${f(x)},${f(y - rr(40, 65))}" ${W}/>`;
+      }
+    } else if (back === 'sail') {
+      const x0 = cx - rx * 0.55, x1 = cx + rx * 0.45;
+      const y0 = topY(x0) + 20, y1 = topY(x1) + 20;
+      const peak = cy - ry - rr(160, 230);
+      const ctrl = 2 * peak - (y0 + y1) / 2;
+      const sailD = `M${f(x0)} ${f(y0)} Q${f((x0 + x1) / 2)} ${f(ctrl)} ${f(x1)} ${f(y1)} Z`;
+      defs += `<clipPath id="dsl"><path d="${sailD}"/></clipPath>`;
+      o += `<path ${W} d="${sailD}"/>`;
+      let ribs = '';
+      for (let i = 1; i < 6; i++) {
+        const x = x0 + ((x1 - x0) * i) / 6;
+        ribs += `M${f(x)} ${f(topY(x))} L${f(x + (x - cx) * 0.25)} ${f(peak - 60)} `;
+      }
+      o += `<g clip-path="url(#dsl)"><path d="${ribs}"/></g>`;
+    } else if (back === 'bumps') {
+      for (let i = 0; i < 6; i++) {
+        const x = xa + ((xb - xa) * i) / 5;
+        o += `<circle cx="${f(x)}" cy="${f(topY(x) + 4)}" r="26" ${W}/>`;
+      }
+    }
+
+    // Benen achteraan
+    const legW = rr(60, 85);
+    const leg = (x, top) => `<rect x="${f(x - legW / 2)}" y="${f(top)}" width="${f(legW)}" height="${f(G - top)}" rx="${f(legW / 2.4)}" ${W}/>` +
+      `<ellipse cx="${f(x)}" cy="${G - 4}" rx="${f(legW * 0.75)}" ry="22" ${W}/>`;
+    const legTop = cy + ry * 0.3;
+    if (biped) o += leg(cx + rx * 0.15, legTop);
+    else for (const x of [cx - rx * 0.5 + 35, cx + rx * 0.45 + 35]) o += leg(x, legTop);
+
+    // Nek en kop
+    let H;
+    if (headType === 'short') {
+      o += `<ellipse cx="${f(cx + rx * 0.8)}" cy="${f(cy - ry * 0.55)}" rx="80" ry="95" transform="rotate(25 ${f(cx + rx * 0.8)} ${f(cy - ry * 0.55)})" ${W}/>`;
+      H = [cx + rx + 30, cy - ry - rr(40, 90)];
+    } else {
+      const B = [cx + rx * 0.6, cy - ry * 0.35];
+      const maxX = headType === 'beak' ? 800 : 840;
+      H = headType === 'long'
+        ? [Math.min(cx + rx + rr(40, 120), maxX), Math.max(170, cy - ry - rr(140, 260))]
+        : [Math.min(cx + rx + rr(30, 70), maxX), Math.max(200, cy - ry - rr(60, 120))];
+      const C = [B[0] + 10, H[1] + 50];
+      o += `<path ${W} d="M${f(B[0] - 55)} ${f(B[1] + 10)} Q${f(C[0] - 45)} ${f(C[1] - 25)} ${f(H[0] - 25)} ${f(H[1] - 15)} L${f(H[0] + 25)} ${f(H[1] + 28)} Q${f(C[0] + 45)} ${f(C[1] + 25)} ${f(B[0] + 60)} ${f(B[1] + 50)} Z"/>`;
+    }
+
+    // Lijf
+    o += `<path ${W} d="${bodyD}"/>`;
+    let pat = `<ellipse cx="${f(cx + rx * 0.1)}" cy="${f(cy + ry * 0.85)}" rx="${f(rx * 0.8)}" ry="${f(ry * 0.5)}" ${W}/>`;
+    const look = pick(['spots', 'spots', 'stripes', 'none']);
+    if (look === 'spots') {
+      const slots = [[-0.55, -0.35], [-0.25, -0.6], [0.05, -0.35], [0.35, -0.6], [0.55, -0.25], [-0.3, -0.05], [0.25, -0.05]];
+      for (const [sx, sy] of slots) {
+        if (r() < 0.3) continue;
+        pat += `<circle cx="${f(cx + (sx + rr(-0.04, 0.04)) * rx)}" cy="${f(cy + (sy + rr(-0.05, 0.05)) * ry)}" r="${f(rr(14, 24))}" ${W}/>`;
+      }
+    } else if (look === 'stripes') {
+      let d = '';
+      for (let i = 0; i < 4; i++) {
+        const x = cx - rx * 0.45 + i * rx * 0.3;
+        d += `M${f(x)} ${f(cy - ry - 10)} Q${f(x + 30)} ${f(cy - ry * 0.4)} ${f(x)} ${f(cy + ry * 0.1)} `;
+      }
+      pat += `<path d="${d}"/>`;
+    }
+    o += `<g clip-path="url(#db)">${pat}</g>`;
+
+    // Benen vooraan
+    if (biped) {
+      const lx = cx - rx * 0.1;
+      o += leg(lx, cy + ry * 0.4);
+      o += `<ellipse cx="${f(lx)}" cy="${f(cy + ry * 0.25)}" rx="95" ry="85" ${W}/>`;
+      const ax = cx + rx * 0.92, ay = cy + ry * 0.1;
+      o += `<ellipse cx="${f(ax)}" cy="${f(ay)}" rx="48" ry="17" transform="rotate(35 ${f(ax)} ${f(ay)})" ${W}/>`;
+    } else {
+      for (const x of [cx - rx * 0.5, cx + rx * 0.45]) o += leg(x, legTop + 20);
+    }
+
+    // Kop
+    const [hx, hy] = H;
+    if (headType === 'short') {
+      const horns = !biped && r() < 0.7;
+      if (horns) {
+        o += `<path ${W} d="${puffy(hx - 60, hy - 10, 100, 120, 10)}"/>`;
+        o += `<circle cx="${f(hx - 110)}" cy="${f(hy - 80)}" r="14" ${W}/><circle cx="${f(hx - 60)}" cy="${f(hy - 105)}" r="14" ${W}/><circle cx="${f(hx - 140)}" cy="${f(hy - 20)}" r="14" ${W}/>`;
+      }
+      o += `<path ${W} d="M${f(hx - 90)} ${f(hy - 10)} Q${f(hx - 80)} ${f(hy - 75)} ${f(hx)} ${f(hy - 70)} L${f(hx + 80)} ${f(hy - 55)} Q${f(hx + 125)} ${f(hy - 40)} ${f(hx + 120)} ${f(hy + 5)} L${f(hx + 110)} ${f(hy + 50)} Q${f(hx + 100)} ${f(hy + 70)} ${f(hx + 50)} ${f(hy + 68)} L${f(hx - 40)} ${f(hy + 60)} Q${f(hx - 95)} ${f(hy + 50)} ${f(hx - 90)} ${f(hy - 10)} Z"/>`;
+      o += `<path d="M${f(hx + 118)} ${f(hy + 25)} L${f(hx + 10)} ${f(hy + 28)} Q${f(hx - 10)} ${f(hy + 28)} ${f(hx - 20)} ${f(hy + 15)}"/>`;
+      if (r() < 0.6) {
+        for (let x = hx + 40; x <= hx + 100; x += 30) o += `<polygon points="${f(x - 9)},${f(hy + 27)} ${f(x + 9)},${f(hy + 27)} ${f(x)},${f(hy + 44)}" ${W}/>`;
+      }
+      o += `<circle cx="${f(hx + 10)}" cy="${f(hy - 30)}" r="14" ${K}/><path d="M${f(hx - 20)} ${f(hy - 55)} Q${f(hx + 10)} ${f(hy - 68)} ${f(hx + 40)} ${f(hy - 55)}"/>`;
+      o += `<circle cx="${f(hx + 100)}" cy="${f(hy - 30)}" r="5" ${K}/>`;
+      if (horns) {
+        o += `<polygon points="${f(hx - 10)},${f(hy - 58)} ${f(hx + 22)},${f(hy - 63)} ${f(hx + 60)},${f(hy - 145)}" ${W}/>`;
+        o += `<polygon points="${f(hx + 85)},${f(hy - 47)} ${f(hx + 107)},${f(hy - 38)} ${f(hx + 122)},${f(hy - 100)}" ${W}/>`;
+      }
+    } else {
+      if (headType === 'beak') {
+        o += `<path ${W} d="M${f(hx)} ${f(hy - 35)} Q${f(hx - 60)} ${f(hy - 115)} ${f(hx - 115)} ${f(hy - 92)} Q${f(hx - 60)} ${f(hy - 78)} ${f(hx + 20)} ${f(hy - 28)} Z"/>`;
+        o += `<path ${W} d="M${f(hx + 80)} ${f(hy - 15)} Q${f(hx + 150)} ${f(hy - 12)} ${f(hx + 150)} ${f(hy + 14)} Q${f(hx + 140)} ${f(hy + 32)} ${f(hx + 85)} ${f(hy + 25)} Z"/>`;
+      } else if (r() < 0.4) {
+        o += `<ellipse cx="${f(hx + 5)}" cy="${f(hy - 40)}" rx="38" ry="28" ${W}/>`;
+      }
+      o += `<ellipse cx="${f(hx + 30)}" cy="${f(hy)}" rx="75" ry="45" ${W}/>`;
+      o += `<circle cx="${f(hx + 45)}" cy="${f(hy - 12)}" r="10" ${K}/>`;
+      o += `<path d="M${f(hx + 60)} ${f(hy + 20)} Q${f(hx + 85)} ${f(hy + 30)} ${f(hx + 100)} ${f(hy + 12)}"/>`;
+    }
+
+    return svg(o, defs);
+  }
+
   const generators = [
     { id: 'mandala', title: 'Mandala', make: mandala },
     { id: 'monster', title: 'Monstertje', make: monster },
     { id: 'landschap', title: 'Landschap', make: landscape },
+    { id: 'dino', title: 'Dino', make: dinoGen, cat: 'dino' },
   ];
 
-  return { lib, generators, rng };
+  return { lib, generators, categories, rng };
 })();

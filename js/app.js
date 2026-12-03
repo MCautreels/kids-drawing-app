@@ -187,32 +187,54 @@
       }));
     }
 
-    // Verras me
-    const gg = $('#genGrid');
-    gg.innerHTML = '';
-    for (const g of Drawings.generators) {
-      const seed = (genSeeds[g.id] = randSeed());
-      gg.appendChild(tile({
+    // Verras me (een generator kan ook in zijn eigen categorie staan)
+    const genTile = (g) => {
+      const seed = randSeed();
+      return tile({
         title: g.title,
         lines: svgUrl(g.make(seed)),
         cls: 'gen',
         onClick: () => openWork({ id: `gen:${g.id}:${seed}`, kind: 'gen', gen: g.id, seed, title: g.title }),
-      }));
-    }
+      });
+    };
+    const gg = $('#genGrid');
+    gg.innerHTML = '';
+    for (const g of Drawings.generators) gg.appendChild(genTile(g));
 
-    // Bibliotheek
-    const lg = $('#libGrid');
-    lg.innerHTML = '';
-    for (const d of Drawings.lib) {
-      const id = 'lib:' + d.id;
-      const existing = works.find((w) => w.id === id);
-      const colorBlob = existing ? await Store.get('color:' + id) : null;
-      lg.appendChild(tile({
-        title: d.title,
-        lines: svgUrl(d.svg),
-        color: colorBlob ? url(colorBlob) : null,
-        onClick: () => openWork(existing || { id, kind: 'lib', ref: d.id, title: d.title }),
-      }));
+    // Bibliotheek, per categorie
+    const secs = $('#libSections');
+    secs.innerHTML = '';
+    const nav = $('#catNav');
+    nav.innerHTML = '';
+    for (const cat of Drawings.categories) {
+      const items = Drawings.lib.filter((d) => d.cat === cat.id);
+      const gens = Drawings.generators.filter((g) => g.cat === cat.id);
+      if (!items.length && !gens.length) continue;
+      const h = document.createElement('h2');
+      h.className = 'sec';
+      h.id = 'cat-' + cat.id;
+      h.textContent = `${cat.icon} ${cat.title}`;
+      const grid = document.createElement('div');
+      grid.className = 'grid';
+      secs.append(h, grid);
+      const jump = document.createElement('button');
+      jump.className = 'round';
+      jump.textContent = cat.icon;
+      jump.setAttribute('aria-label', cat.title);
+      jump.addEventListener('click', () => h.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+      nav.appendChild(jump);
+      for (const g of gens) grid.appendChild(genTile(g));
+      for (const d of items) {
+        const id = 'lib:' + d.id;
+        const existing = works.find((w) => w.id === id);
+        const colorBlob = existing ? await Store.get('color:' + id) : null;
+        grid.appendChild(tile({
+          title: d.title,
+          lines: svgUrl(d.svg),
+          color: colorBlob ? url(colorBlob) : null,
+          onClick: () => openWork(existing || { id, kind: 'lib', ref: d.id, title: d.title }),
+        }));
+      }
     }
   }
 
